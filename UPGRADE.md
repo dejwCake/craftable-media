@@ -1,5 +1,24 @@
 # Upgrade Guide
 
+## Upgrade to 2.0.5
+
+### The `media` disk creates readable directories
+
+The `media` disk (served from `public/media`) had no `visibility`, so Flysystem created its
+directories private (`0700`) while the files were public (`0644`). A web server running as another
+user than PHP (nginx in its own container, for example) could not read them and answered 404 for
+every media file. The disk is now `'visibility' => 'public'`, so new directories are `0755`. The
+private disks (`media_private`, `uploads`) stay private.
+
+Directories created before the upgrade keep `0700`. Open them up once, where the media live:
+
+```shell
+find public/media -type d -exec chmod 755 {} +
+```
+
+A project that defines its own `media` disk in `config/filesystems.php` overrides the package's and
+has to add `'visibility' => 'public'` itself.
+
 ## From v1 to v2
 
 ### Requirements
