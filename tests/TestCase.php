@@ -193,7 +193,7 @@ abstract class TestCase extends Orchestra
             $table->json('responsive_images');
             $table->unsignedInteger('order_column')->nullable()->index();
 
-            $table->nullableTimestamps();
+            $table->timestamps();
         });
     }
 
